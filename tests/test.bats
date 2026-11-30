@@ -254,10 +254,8 @@ health_checks() {
   fi
 
   local excluded_extensions=()
-  # TODO: Remove when these extensions work with PHP 8.6
-  if [[ "${php_version}" == "8.6" ]]; then
-    excluded_extensions=(memcached redis blackfire)
-  fi
+  # Skip extensions not yet built for a new PHP version, for example:
+  # [[ "${php_version}" == "X.Y" ]] && excluded_extensions=(memcached redis blackfire)
 
   run ddev php -m
   assert_success
@@ -403,11 +401,6 @@ teardown() {
 # bats test_tags=php86
 @test "install from directory PHP 8.6" {
   set -eu -o pipefail
-
-  # TODO: Remove after the next DDEV release
-  if [[ "$(ddev --version)" == "ddev version v1.25.4" ]]; then
-    skip "PHP 8.6 is not supported in DDEV v1.25.4"
-  fi
 
   install_from_directory 8.6
 }
