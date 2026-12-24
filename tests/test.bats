@@ -30,6 +30,7 @@ setup() {
   export TESTDIR=$(mktemp -d ~/tmp/${PROJNAME}.XXXXXX)
   export DDEV_NONINTERACTIVE=true
   export DDEV_NO_INSTRUMENTATION=true
+  export CI=true
   ddev delete -Oy "${PROJNAME}" >/dev/null 2>&1 || true
   cd "${TESTDIR}"
   run ddev config --project-name="${PROJNAME}" --project-tld=ddev.site --timezone=Europe/London --web-environment-add=BLACKFIRE_SERVER_ID=test_server_id,BLACKFIRE_SERVER_TOKEN=test_token
